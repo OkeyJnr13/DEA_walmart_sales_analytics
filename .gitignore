@@ -1,0 +1,18 @@
+# Data files (stored in S3, not Git)
+data/raw/
+*.csv
+!data/sample/*.csv
+
+# Secrets
+.env
+*.pem
+profiles.yml
+
+# dbt artifacts
+dbt/walmart_dbt/target/
+dbt/walmart_dbt/dbt_packages/
+dbt/walmart_dbt/logs/
+
+# Python
+__pycache__/
+.venv/
