@@ -11,7 +11,7 @@ using a medallion architecture (Bronze / Silver / Gold).
 
 ## Status
 - [x] Repo setup
-- [ ] S3 + Snowflake Bronze load
+- [x] S3 + Snowflake Bronze load
 - [ ] Silver models
 - [ ] Gold dims (SCD1) + fact (SCD2)
 - [ ] Reports
