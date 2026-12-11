@@ -39,9 +39,4 @@ left join {{ this }} t
 where t.store_id is null
     or t.store_type is distinct from s.store_type
     or t.store_size is distinct from s.store_size
-    
--- where s.store_id is null 
---     or t.dept_id is null              -- new store or new depatment
---     or t.store_type <> s.store_type
-    -- or t.is_holiday <> s.is_holiday   -- changed date
 {% endif %}
