@@ -27,7 +27,6 @@ final as (
     from store_dept as sd
     join {{ ref('stg_walmart__stores') }} as stores
         on sd.store_id = stores.store_id
-        -- and sd.dept_id = stores.dept_id
 )
 
 select s.*
@@ -36,7 +35,7 @@ from final s
 left join {{ this }} t
     on s.store_id = t.store_id 
     and s.dept_id = t.dept_id
-where t.store_id is null
-    or t.store_type is distinct from s.store_type
-    or t.store_size is distinct from s.store_size
+where t.store_id is                                 -- new store/department
+    or t.store_type is distinct from s.store_type   -- changed type
+    or t.store_size is distinct from s.store_size   -- changed size
 {% endif %}
