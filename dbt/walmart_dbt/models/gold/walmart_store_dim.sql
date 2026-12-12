@@ -35,7 +35,7 @@ from final s
 left join {{ this }} t
     on s.store_id = t.store_id 
     and s.dept_id = t.dept_id
-where t.store_id is                                 -- new store/department
+where t.store_id is null                            -- new store/department
     or t.store_type is distinct from s.store_type   -- changed type
     or t.store_size is distinct from s.store_size   -- changed size
 {% endif %}
