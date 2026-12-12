@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: walmart_date_dim
+    columns:
+      - name: date_id
+        tests: [unique, not_null]
+      - name: is_holiday
+        tests:
+          - accepted_values:
+              values: ['Y', 'N']
+
+  - name: walmart_store_dim
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [store_id, dept_id]
+    columns:
+      - name: store_type
+        tests:
+          - accepted_values:
+              values: ['A', 'B', 'C']
+
+  - name: walmart_fact_table
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [store_id, dept_id, date_id, vrsn_start_date]
+    columns:
+      - name: date_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('walmart_date_dim')
+              field: date_id
+      - name: store_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('walmart_store_dim')
+              field: store_id
