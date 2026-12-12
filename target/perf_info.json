@@ -1,0 +1,40 @@
+{
+    "path_count": 167,
+    "parsed_path_count": 167,
+    "static_analysis_path_count": 0,
+    "static_analysis_parsed_path_count": 0,
+    "is_partial_parse_enabled": true,
+    "is_static_analysis_enabled": true,
+    "read_files_elapsed": 0.021803915966302156,
+    "load_macros_elapsed": 0.6809633490629494,
+    "parse_project_elapsed": 0.009646953083574772,
+    "patch_sources_elapsed": 1.2120930477976799e-05,
+    "process_manifest_elapsed": 0.027807506965473294,
+    "load_all_elapsed": 0.7855587010271847,
+    "projects": [
+        {
+            "project_name": "walmart_dbt",
+            "elapsed": 0.007422612980008125,
+            "parsers": [],
+            "parsed_path_count": 0
+        },
+        {
+            "project_name": "dbt_snowflake",
+            "elapsed": 0.0010579091031104326,
+            "parsers": [],
+            "parsed_path_count": 0
+        },
+        {
+            "project_name": "dbt",
+            "elapsed": 0.0011034300550818443,
+            "parsers": [
+                {
+                    "parser": "doc",
+                    "elapsed": 0.00020008604042232037,
+                    "parsed_path_count": 1
+                }
+            ],
+            "parsed_path_count": 1
+        }
+    ]
+}
