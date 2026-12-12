@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: WALMART_DB
+    schema: BRONZE
+    description: Raw Walmart files loaded from S3 via COPY INTO.
+    tables:
+      - name: stores
+        description: One row per store (type, size).
+      - name: department
+        description: Weekly sales per store and department.
+      - name: fact
+        description: Weekly store-level economic and markdown data.
