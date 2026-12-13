@@ -1,0 +1,6 @@
+snowflake-connector-python[pandas]
+cryptography
+python-dotenv
+plotly
+seaborn
+matplotlib

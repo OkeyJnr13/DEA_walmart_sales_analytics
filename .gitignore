@@ -16,6 +16,7 @@ dbt/walmart_dbt/logs/
 # Python
 __pycache__/
 .venv/
+reports/python/outputs
 
 # Keys and  Credentials
 *.p8
