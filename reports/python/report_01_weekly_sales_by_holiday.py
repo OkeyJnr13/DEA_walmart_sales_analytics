@@ -1,14 +1,10 @@
-
-from pathlib import Path
-
 import plotly.express as px
 
-from src.snowflake_client import run_query
+from src.report_helpers import load_report_data, save_report
 
-HERE = Path(__file__).parent
-sql = (HERE / "queries" / "report_01_weekly_sales_by_holiday.sql").read_text()
+REPORT = "report_01_weekly_sales_by_holiday"
 
-df = run_query(sql)
+df = load_report_data(REPORT)
 df["holiday_label"] = df["is_holiday"].map({"Y": "Holiday week", "N": "Regular week"})
 print(df)
 
@@ -22,7 +18,5 @@ fig = px.bar(
     labels={"holiday_label": "Week type", "avg_weekly_sales": "Avg weekly sales ($)"},
 )
 
-out_dir = HERE / "outputs"
-out_dir.mkdir(exist_ok=True)
-fig.write_html(out_dir / "report_01_weekly_sales_by_holiday.html")
+save_report(fig, REPORT)
 fig.show()

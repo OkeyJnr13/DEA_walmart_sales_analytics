@@ -1,25 +1,21 @@
-from pathlib import Path
-
 import plotly.express as px
 
-from src.snowflake_client import run_query
+from src.report_helpers import load_report_data, save_report
 
-HERE = Path(__file__).parent
-sql = (HERE / "queries" / "report_06_weekly_sales_by_store_type.sql").read_text()
+REPORT = "report_06_weekly_sales_by_store_type"
 
-df = run_query(sql)
+df = load_report_data(REPORT)
 print(df)
 
 fig = px.bar(
     df,
-    x="store_type",
-    y="avg_weekly_sales",
+    x="store_type", 
+    y="avg_weekly_sales", 
     text_auto=".2s",
+    hover_data=["store_count", "total_sales"],
     title="Average Weekly Sales by Store Type",
-    labels={"store_type": "Store type", "avg_weekly_sales": "Avg weekly sales ($)"},
-)
+    labels={"store_type": "Store type", "avg_weekly_sales": "Avg weekly sales ($)"}
+    )
 
-out_dir = HERE / "outputs"
-out_dir.mkdir(exist_ok=True)
-fig.write_html(out_dir / "report_06_weekly_sales_by_store_type.html")
+save_report(fig, REPORT)
 fig.show()
