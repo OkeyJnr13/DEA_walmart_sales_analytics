@@ -38,4 +38,10 @@ def run_query(sql: str) -> pd.DataFrame:
     with get_connection() as conn:
         df = conn.cursor().execute(sql).fetch_pandas_all()
     df.columns = df.columns.str.lower()
+    for col in df.columns:
+        if df[col].dtype == "object":
+            try:
+                df[col] = df[col].astype(float)
+            except (TypeError, ValueError):
+                pass          # leave real text columns alone
     return df
