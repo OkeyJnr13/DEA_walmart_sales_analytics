@@ -16,6 +16,6 @@ You can take is_holiday from either one for date_dim without losing information.
 ## Status
 - [x] Repo setup
 - [x] S3 + Snowflake Bronze load
-- [ ] Silver models
-- [ ] Gold dims (SCD1) + fact (SCD2)
-- [ ] Reports
+- [x] Silver models
+- [x] Gold dims (SCD1) + fact (SCD2)
+- [x] Reports
